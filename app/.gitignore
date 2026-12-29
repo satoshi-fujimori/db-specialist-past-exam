@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# scripts/make-pages.py で作り直せる
+public/pages/

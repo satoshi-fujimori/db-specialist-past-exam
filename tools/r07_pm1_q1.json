@@ -1,0 +1,419 @@
+{
+  "source": "出典：令和7年度 秋期 データベーススペシャリスト試験 午後Ⅰ 問1（IPA）",
+  "exam": {
+    "year": "R07",
+    "term": "秋期",
+    "category": "DB",
+    "section": "午後Ⅰ",
+    "number": 1
+  },
+  "pages": {
+    "notation_rules": [
+      3,
+      4,
+      5
+    ],
+    "question": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "questions": [
+    {
+      "id": "1-(1)",
+      "input_type": "text",
+      "config": {
+        "label": "a"
+      },
+      "answer": "教員講義補助"
+    },
+    {
+      "id": "1-(2)",
+      "input_type": "relationship",
+      "config": {
+        "entity_choices": [
+          "学部",
+          "科目",
+          "教員",
+          "学生",
+          "デジタルコンテンツ",
+          "学科",
+          "開講科目",
+          "教材",
+          "テスト問題",
+          "科目履修登録",
+          "講義",
+          "時間固定講義",
+          "オンライン講義",
+          "コンテンツ使用",
+          "対面講義",
+          "リアルタイム型講義",
+          "オンデマンド型講義",
+          "a",
+          "教材使用",
+          "テスト問題使用",
+          "講義受講",
+          "時間固定講義受講",
+          "オンデマンド型講義受講",
+          "テスト結果"
+        ],
+        "line_types": [
+          "ONE_TO_ONE",
+          "ONE_TO_MANY",
+          "SUPER_SUB"
+        ]
+      },
+      "answer": [
+        {
+          "from": "教員",
+          "line_type": "ONE_TO_MANY",
+          "to": "開講科目"
+        },
+        {
+          "from": "教員",
+          "line_type": "ONE_TO_MANY",
+          "to": "a"
+        },
+        {
+          "from": "開講科目",
+          "line_type": "ONE_TO_MANY",
+          "to": "科目履修登録"
+        },
+        {
+          "from": "学生",
+          "line_type": "ONE_TO_MANY",
+          "to": "科目履修登録"
+        },
+        {
+          "from": "学生",
+          "line_type": "ONE_TO_MANY",
+          "to": "講義受講"
+        },
+        {
+          "from": "学生",
+          "line_type": "ONE_TO_MANY",
+          "to": "テスト結果"
+        },
+        {
+          "from": "時間固定講義",
+          "line_type": "ONE_TO_MANY",
+          "to": "時間固定講義受講"
+        },
+        {
+          "from": "オンデマンド型講義",
+          "line_type": "ONE_TO_MANY",
+          "to": "オンデマンド型講義受講"
+        },
+        {
+          "from": "オンライン講義",
+          "line_type": "ONE_TO_MANY",
+          "to": "教材使用"
+        },
+        {
+          "from": "リアルタイム型講義",
+          "line_type": "ONE_TO_MANY",
+          "to": "テスト問題使用"
+        },
+        {
+          "from": "テスト問題使用",
+          "line_type": "ONE_TO_MANY",
+          "to": "テスト結果"
+        },
+        {
+          "from": "講義",
+          "line_type": "SUPER_SUB",
+          "to": "時間固定講義",
+          "subtype_group": 1
+        },
+        {
+          "from": "講義",
+          "line_type": "SUPER_SUB",
+          "to": "オンライン講義",
+          "subtype_group": 2
+        },
+        {
+          "from": "講義",
+          "line_type": "SUPER_SUB",
+          "to": "対面講義",
+          "subtype_group": 3
+        },
+        {
+          "from": "講義",
+          "line_type": "SUPER_SUB",
+          "to": "リアルタイム型講義",
+          "subtype_group": 3
+        },
+        {
+          "from": "講義",
+          "line_type": "SUPER_SUB",
+          "to": "オンデマンド型講義",
+          "subtype_group": 3
+        }
+      ]
+    },
+    {
+      "id": "1-(3)",
+      "input_type": "schema",
+      "config": {
+        "key_types": [
+          "NONE",
+          "PK",
+          "FK"
+        ]
+      },
+      "answer": [
+        {
+          "label": "ア",
+          "answer": [
+            {
+              "name": "接続先URL",
+              "key": "NONE"
+            },
+            {
+              "name": "担当教員番号",
+              "key": "FK"
+            }
+          ]
+        },
+        {
+          "label": "イ",
+          "answer": [
+            {
+              "name": "開講年月日",
+              "key": "NONE"
+            },
+            {
+              "name": "[開講形態区分]",
+              "key": "NONE"
+            }
+          ]
+        },
+        {
+          "label": "ウ",
+          "answer": [
+            {
+              "name": "[開講形態区分]",
+              "key": "NONE"
+            }
+          ]
+        },
+        {
+          "label": "エ",
+          "answer": [
+            {
+              "name": "開講場所",
+              "key": "NONE"
+            }
+          ]
+        },
+        {
+          "label": "オ",
+          "answer": [
+            {
+              "name": "オンライン教室ID",
+              "key": "NONE"
+            }
+          ]
+        },
+        {
+          "label": "カ",
+          "answer": [
+            {
+              "name": "動画視聴ファイル名",
+              "key": "NONE"
+            },
+            {
+              "name": "公開開始年月日時分",
+              "key": "NONE"
+            },
+            {
+              "name": "公開終了年月日時分",
+              "key": "NONE"
+            }
+          ]
+        },
+        {
+          "label": "キ",
+          "answer": [
+            {
+              "name": "学科コード",
+              "key": "PK"
+            },
+            {
+              "name": "科目ID",
+              "key": "PK"
+            },
+            {
+              "name": "年度",
+              "key": "PK"
+            },
+            {
+              "name": "学期",
+              "key": "PK"
+            },
+            {
+              "name": "講義番号",
+              "key": "PK"
+            }
+          ]
+        },
+        {
+          "label": "ク",
+          "answer": [
+            {
+              "name": "公開開始年月日",
+              "key": "NONE"
+            },
+            {
+              "name": "公開終了年月日",
+              "key": "NONE"
+            }
+          ]
+        },
+        {
+          "label": "ケ",
+          "answer": [
+            {
+              "name": "解答期限時刻",
+              "key": "NONE"
+            },
+            {
+              "name": "解答入力ページURL",
+              "key": "NONE"
+            }
+          ]
+        },
+        {
+          "label": "コ",
+          "answer": [
+            {
+              "name": "学科コード",
+              "key": "PK"
+            },
+            {
+              "name": "科目ID",
+              "key": "PK"
+            },
+            {
+              "name": "年度",
+              "key": "PK"
+            },
+            {
+              "name": "学期",
+              "key": "PK"
+            },
+            {
+              "name": "学籍番号",
+              "key": "PK"
+            },
+            {
+              "name": "成績",
+              "key": "NONE"
+            }
+          ]
+        },
+        {
+          "label": "サ",
+          "answer": [
+            {
+              "name": "受講年月日",
+              "key": "NONE"
+            }
+          ]
+        },
+        {
+          "label": "シ",
+          "answer": [
+            {
+              "name": "遅刻フラグ",
+              "key": "NONE"
+            },
+            {
+              "name": "早退フラグ",
+              "key": "NONE"
+            }
+          ]
+        },
+        {
+          "label": "ス",
+          "answer": [
+            {
+              "name": "受講完了年月日",
+              "key": "NONE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "input_type": "schema",
+      "config": {
+        "key_types": [
+          "NONE",
+          "PK",
+          "FK"
+        ]
+      },
+      "answer": [
+        {
+          "label": "セ",
+          "answer": [
+            {
+              "name": "課題観点記述",
+              "key": "NONE"
+            }
+          ]
+        },
+        {
+          "label": "ソ",
+          "answer": [
+            {
+              "name": "レポート提出先URL",
+              "key": "NONE"
+            },
+            {
+              "name": "提出開始年月日",
+              "key": "NONE"
+            },
+            {
+              "name": "提出終了年月日",
+              "key": "NONE"
+            }
+          ]
+        },
+        {
+          "label": "タ",
+          "answer": [
+            {
+              "name": "評価年月日",
+              "key": "NONE"
+            }
+          ]
+        },
+        {
+          "label": "チ",
+          "answer": [
+            {
+              "name": "得点",
+              "key": "NONE"
+            }
+          ]
+        },
+        {
+          "label": "ツ",
+          "answer": [
+            {
+              "name": "レポート評価",
+              "key": "NONE"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

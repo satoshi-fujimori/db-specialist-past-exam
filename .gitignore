@@ -1,0 +1,7 @@
+# IPAのPDF（サイズが大きく、手元で取得できる）
+pdf/
+
+node_modules/
+.env
+.env.*
+__pycache__/

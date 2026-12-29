@@ -1,0 +1,2222 @@
+{
+  "year": "R07",
+  "problems": [
+    {
+      "source": "出典：令和7年度 秋期 データベーススペシャリスト試験 午後Ⅰ 問1（IPA）",
+      "exam": {
+        "year": "R07",
+        "term": "秋期",
+        "category": "DB",
+        "section": "PM1",
+        "number": 1
+      },
+      "question_pdf": "2025r07a_db_pm1_qs.pdf",
+      "pages": {
+        "notation_rules": [
+          3,
+          4,
+          5
+        ],
+        "question": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "questions": [
+        {
+          "id": "R07-PM1-Q1-1-(1)",
+          "input_type": "text",
+          "config": {
+            "label": "a"
+          },
+          "answer": [
+            "教員講義補助"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q1-1-(2)",
+          "input_type": "relationship",
+          "config": {
+            "entity_choices": [
+              "学部",
+              "科目",
+              "教員",
+              "学生",
+              "デジタルコンテンツ",
+              "学科",
+              "開講科目",
+              "教材",
+              "テスト問題",
+              "科目履修登録",
+              "講義",
+              "時間固定講義",
+              "オンライン講義",
+              "コンテンツ使用",
+              "対面講義",
+              "リアルタイム型講義",
+              "オンデマンド型講義",
+              "a",
+              "教材使用",
+              "テスト問題使用",
+              "講義受講",
+              "時間固定講義受講",
+              "オンデマンド型講義受講",
+              "テスト結果"
+            ],
+            "line_types": [
+              "ONE_TO_ONE",
+              "ONE_TO_MANY",
+              "SUPER_SUB"
+            ]
+          },
+          "answer": [
+            {
+              "from": "教員",
+              "line_type": "ONE_TO_MANY",
+              "to": "開講科目"
+            },
+            {
+              "from": "教員",
+              "line_type": "ONE_TO_MANY",
+              "to": "a"
+            },
+            {
+              "from": "開講科目",
+              "line_type": "ONE_TO_MANY",
+              "to": "科目履修登録"
+            },
+            {
+              "from": "学生",
+              "line_type": "ONE_TO_MANY",
+              "to": "科目履修登録"
+            },
+            {
+              "from": "学生",
+              "line_type": "ONE_TO_MANY",
+              "to": "講義受講"
+            },
+            {
+              "from": "学生",
+              "line_type": "ONE_TO_MANY",
+              "to": "テスト結果"
+            },
+            {
+              "from": "時間固定講義",
+              "line_type": "ONE_TO_MANY",
+              "to": "時間固定講義受講"
+            },
+            {
+              "from": "オンデマンド型講義",
+              "line_type": "ONE_TO_MANY",
+              "to": "オンデマンド型講義受講"
+            },
+            {
+              "from": "オンライン講義",
+              "line_type": "ONE_TO_MANY",
+              "to": "教材使用"
+            },
+            {
+              "from": "リアルタイム型講義",
+              "line_type": "ONE_TO_MANY",
+              "to": "テスト問題使用"
+            },
+            {
+              "from": "テスト問題使用",
+              "line_type": "ONE_TO_MANY",
+              "to": "テスト結果"
+            },
+            {
+              "from": "講義",
+              "line_type": "SUPER_SUB",
+              "to": "時間固定講義",
+              "subtype_group": 1
+            },
+            {
+              "from": "講義",
+              "line_type": "SUPER_SUB",
+              "to": "オンライン講義",
+              "subtype_group": 2
+            },
+            {
+              "from": "講義",
+              "line_type": "SUPER_SUB",
+              "to": "対面講義",
+              "subtype_group": 3
+            },
+            {
+              "from": "講義",
+              "line_type": "SUPER_SUB",
+              "to": "リアルタイム型講義",
+              "subtype_group": 3
+            },
+            {
+              "from": "講義",
+              "line_type": "SUPER_SUB",
+              "to": "オンデマンド型講義",
+              "subtype_group": 3
+            }
+          ]
+        },
+        {
+          "id": "R07-PM1-Q1-1-(3)",
+          "input_type": "schema",
+          "config": {
+            "key_types": [
+              "NONE",
+              "PK",
+              "FK"
+            ],
+            "blanks": [
+              "ア",
+              "イ",
+              "ウ",
+              "エ",
+              "オ",
+              "カ",
+              "キ",
+              "ク",
+              "ケ",
+              "コ",
+              "サ",
+              "シ",
+              "ス"
+            ]
+          },
+          "answer": [
+            {
+              "label": "ア",
+              "answer": [
+                {
+                  "name": "接続先URL",
+                  "key": "NONE"
+                },
+                {
+                  "name": "担当教員番号",
+                  "key": "FK"
+                }
+              ]
+            },
+            {
+              "label": "イ",
+              "answer": [
+                {
+                  "name": "開講年月日",
+                  "key": "NONE"
+                },
+                {
+                  "name": "[開講形態区分]",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "ウ",
+              "answer": [
+                {
+                  "name": "[開講形態区分]",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "エ",
+              "answer": [
+                {
+                  "name": "開講場所",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "オ",
+              "answer": [
+                {
+                  "name": "オンライン教室ID",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "カ",
+              "answer": [
+                {
+                  "name": "動画視聴ファイル名",
+                  "key": "NONE"
+                },
+                {
+                  "name": "公開開始年月日時分",
+                  "key": "NONE"
+                },
+                {
+                  "name": "公開終了年月日時分",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "キ",
+              "answer": [
+                {
+                  "name": "学科コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "科目ID",
+                  "key": "PK"
+                },
+                {
+                  "name": "年度",
+                  "key": "PK"
+                },
+                {
+                  "name": "学期",
+                  "key": "PK"
+                },
+                {
+                  "name": "講義番号",
+                  "key": "PK"
+                }
+              ]
+            },
+            {
+              "label": "ク",
+              "answer": [
+                {
+                  "name": "公開開始年月日",
+                  "key": "NONE"
+                },
+                {
+                  "name": "公開終了年月日",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "ケ",
+              "answer": [
+                {
+                  "name": "解答期限時刻",
+                  "key": "NONE"
+                },
+                {
+                  "name": "解答入力ページURL",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "コ",
+              "answer": [
+                {
+                  "name": "学科コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "科目ID",
+                  "key": "PK"
+                },
+                {
+                  "name": "年度",
+                  "key": "PK"
+                },
+                {
+                  "name": "学期",
+                  "key": "PK"
+                },
+                {
+                  "name": "学籍番号",
+                  "key": "PK"
+                },
+                {
+                  "name": "成績",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "サ",
+              "answer": [
+                {
+                  "name": "受講年月日",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "シ",
+              "answer": [
+                {
+                  "name": "遅刻フラグ",
+                  "key": "NONE"
+                },
+                {
+                  "name": "早退フラグ",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "ス",
+              "answer": [
+                {
+                  "name": "受講完了年月日",
+                  "key": "NONE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R07-PM1-Q1-2",
+          "input_type": "schema",
+          "config": {
+            "key_types": [
+              "NONE",
+              "PK",
+              "FK"
+            ],
+            "blanks": [
+              "セ",
+              "ソ",
+              "タ",
+              "チ",
+              "ツ"
+            ]
+          },
+          "answer": [
+            {
+              "label": "セ",
+              "answer": [
+                {
+                  "name": "課題観点記述",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "ソ",
+              "answer": [
+                {
+                  "name": "レポート提出先URL",
+                  "key": "NONE"
+                },
+                {
+                  "name": "提出開始年月日",
+                  "key": "NONE"
+                },
+                {
+                  "name": "提出終了年月日",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "タ",
+              "answer": [
+                {
+                  "name": "評価年月日",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "チ",
+              "answer": [
+                {
+                  "name": "得点",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "ツ",
+              "answer": [
+                {
+                  "name": "レポート評価",
+                  "key": "NONE"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "出典：令和7年度 秋期 データベーススペシャリスト試験 午後Ⅰ 問2（IPA）",
+      "exam": {
+        "year": "R07",
+        "term": "秋期",
+        "category": "DB",
+        "section": "PM1",
+        "number": 2
+      },
+      "question_pdf": "2025r07a_db_pm1_qs.pdf",
+      "pages": {
+        "notation_rules": [
+          3,
+          4,
+          5
+        ],
+        "question": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "questions": [
+        {
+          "id": "R07-PM1-Q2-1-(1)",
+          "input_type": "text",
+          "config": {},
+          "answer": [
+            "{案件コード，従業員コード，商談開始年月日時分}"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q2-1-(2)(a)",
+          "input_type": "select",
+          "config": {
+            "choices": [
+              "非正規形",
+              "第1正規形",
+              "第2正規形",
+              "第3正規形"
+            ]
+          },
+          "answer": [
+            "第1正規形"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q2-1-(2)(b)根拠",
+          "input_type": "text",
+          "config": {
+            "max_length": 70
+          },
+          "answer": [
+            "全ての属性が単一値をとり，候補キーの一部である“従業員コード”に関数従属する“従業員氏名”があるから"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q2-1-(2)(b)関係スキーマ",
+          "input_type": "relation_define",
+          "config": {
+            "key_types": [
+              "NONE",
+              "PK",
+              "FK"
+            ],
+            "name_source": "input"
+          },
+          "answer": [
+            {
+              "relation": "従業員",
+              "attributes": [
+                {
+                  "name": "従業員コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "従業員氏名",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "relation": "案件担当従業員",
+              "attributes": [
+                {
+                  "name": "案件コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "従業員コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "案件担当開始年月日",
+                  "key": "NONE"
+                },
+                {
+                  "name": "案件担当終了年月日",
+                  "key": "NONE"
+                },
+                {
+                  "name": "担当業務内容",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "relation": "商談参加従業員",
+              "attributes": [
+                {
+                  "name": "案件コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "商談開始年月日時分",
+                  "key": "PK"
+                },
+                {
+                  "name": "従業員コード",
+                  "key": "PK"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R07-PM1-Q2-2-(1)",
+          "input_type": "relationship",
+          "config": {
+            "entity_choices": [
+              "得意先",
+              "案件",
+              "製品",
+              "得意先担当者",
+              "商談",
+              "見積り",
+              "契約",
+              "商談参加得意先担当者",
+              "得意先納品要求"
+            ],
+            "line_types": [
+              "ONE_TO_ONE",
+              "ONE_TO_MANY",
+              "SUPER_SUB"
+            ]
+          },
+          "answer": [
+            {
+              "from": "得意先",
+              "line_type": "ONE_TO_MANY",
+              "to": "案件"
+            },
+            {
+              "from": "製品",
+              "line_type": "ONE_TO_MANY",
+              "to": "案件"
+            },
+            {
+              "from": "案件",
+              "line_type": "ONE_TO_MANY",
+              "to": "商談"
+            },
+            {
+              "from": "案件",
+              "line_type": "ONE_TO_MANY",
+              "to": "見積り"
+            }
+          ]
+        },
+        {
+          "id": "R07-PM1-Q2-2-(2)",
+          "input_type": "schema",
+          "config": {
+            "key_types": [
+              "NONE",
+              "PK",
+              "FK"
+            ],
+            "blanks": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          "answer": [
+            {
+              "label": "a",
+              "answer": [
+                {
+                  "name": "公表仕様",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "b",
+              "answer": [
+                {
+                  "name": "得意先コード",
+                  "key": "FK"
+                },
+                {
+                  "name": "製品型番",
+                  "key": "FK"
+                }
+              ]
+            },
+            {
+              "label": "c",
+              "answer": [
+                {
+                  "name": "案件コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "商談開始年月日時分",
+                  "key": "PK"
+                }
+              ]
+            },
+            {
+              "label": "d",
+              "answer": [
+                {
+                  "name": "案件コード",
+                  "key": "FK"
+                },
+                {
+                  "name": "合計金額",
+                  "key": "NONE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R07-PM1-Q2-3-(1)",
+          "input_type": "relationship",
+          "config": {
+            "entity_choices": [
+              "得意先納品要求",
+              "納期調整",
+              "出荷"
+            ],
+            "line_types": [
+              "ONE_TO_ONE",
+              "ONE_TO_MANY",
+              "SUPER_SUB"
+            ]
+          },
+          "answer": [
+            {
+              "from": "得意先納品要求",
+              "line_type": "ONE_TO_MANY",
+              "to": "納期調整"
+            },
+            {
+              "from": "出荷",
+              "line_type": "ONE_TO_MANY",
+              "to": "納期調整"
+            }
+          ]
+        },
+        {
+          "id": "R07-PM1-Q2-3-(2)",
+          "input_type": "relation_define",
+          "config": {
+            "key_types": [
+              "NONE",
+              "PK",
+              "FK"
+            ],
+            "name_source": "given",
+            "relation_names": [
+              "納期調整",
+              "出荷"
+            ]
+          },
+          "answer": [
+            {
+              "relation": "納期調整",
+              "attributes": [
+                {
+                  "name": "契約番号",
+                  "key": "PK"
+                },
+                {
+                  "name": "要求番号",
+                  "key": "PK"
+                },
+                {
+                  "name": "納期調整番号",
+                  "key": "PK"
+                },
+                {
+                  "name": "出荷番号",
+                  "key": "FK"
+                },
+                {
+                  "name": "納品可能年月日時分",
+                  "key": "NONE"
+                },
+                {
+                  "name": "納品可能数量",
+                  "key": "NONE"
+                },
+                {
+                  "name": "確定フラグ",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "relation": "出荷",
+              "attributes": [
+                {
+                  "name": "出荷番号",
+                  "key": "PK"
+                },
+                {
+                  "name": "出荷数量",
+                  "key": "NONE"
+                },
+                {
+                  "name": "出荷年月日時分",
+                  "key": "NONE"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "出典：令和7年度 秋期 データベーススペシャリスト試験 午後Ⅰ 問3（IPA）",
+      "exam": {
+        "year": "R07",
+        "term": "秋期",
+        "category": "DB",
+        "section": "PM1",
+        "number": 3
+      },
+      "question_pdf": "2025r07a_db_pm1_qs.pdf",
+      "pages": {
+        "notation_rules": [
+          3,
+          4,
+          5
+        ],
+        "question": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      },
+      "questions": [
+        {
+          "id": "R07-PM1-Q3-1-(1)a",
+          "input_type": "text",
+          "config": {
+            "label": "a"
+          },
+          "answer": [
+            "SUM(出庫数量)"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-1-(1)b",
+          "input_type": "text",
+          "config": {
+            "label": "b"
+          },
+          "answer": [
+            "SUM(入庫数量)"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-1-(1)c",
+          "input_type": "text",
+          "config": {
+            "label": "c"
+          },
+          "answer": [
+            "当日出庫数量"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-1-(1)d",
+          "input_type": "text",
+          "config": {
+            "label": "d"
+          },
+          "answer": [
+            "当日入庫数量"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-1-(1)e",
+          "input_type": "text",
+          "config": {
+            "label": "e"
+          },
+          "answer": [
+            "AVG(在庫数量)"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-1-(1)f",
+          "input_type": "text",
+          "config": {
+            "label": "f"
+          },
+          "answer": [
+            "倉庫コード, 部品番号"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-1-(1)g",
+          "input_type": "text",
+          "config": {
+            "label": "g"
+          },
+          "answer": [
+            "履歴年月日"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-1-(1)h",
+          "input_type": "text",
+          "config": {
+            "label": "h"
+          },
+          "answer": [
+            "3"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-1-(1)i",
+          "input_type": "text",
+          "config": {
+            "label": "i"
+          },
+          "answer": [
+            "3"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-1-(2)",
+          "input_type": "text",
+          "config": {
+            "max_length": 25
+          },
+          "answer": [
+            "計7日間のデータがそろわない期間は対象外だから"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-2-(1)j",
+          "input_type": "select",
+          "config": {
+            "label": "j",
+            "choices": [
+              "①",
+              "②",
+              "③",
+              "④"
+            ]
+          },
+          "answer": [
+            "①"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-2-(1)k",
+          "input_type": "select",
+          "config": {
+            "label": "k",
+            "choices": [
+              "①",
+              "②",
+              "③",
+              "④"
+            ]
+          },
+          "answer": [
+            "②"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-2-(2)l",
+          "input_type": "text",
+          "config": {
+            "label": "l"
+          },
+          "answer": [
+            "最終更新TS列の値も取得"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-2-(2)m",
+          "input_type": "text",
+          "config": {
+            "label": "m"
+          },
+          "answer": [
+            "最終更新TS列が①で取得した値と一致する"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-2-(2)n",
+          "input_type": "select",
+          "config": {
+            "label": "n",
+            "choices": [
+              "①",
+              "②",
+              "③",
+              "④"
+            ]
+          },
+          "answer": [
+            "①"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-2-(3)o",
+          "input_type": "text",
+          "config": {
+            "label": "o"
+          },
+          "answer": [
+            "出庫可能在庫数量を超過"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-2-(4)p",
+          "input_type": "text",
+          "config": {
+            "label": "p"
+          },
+          "answer": [
+            "FOR UPDATE句を指定"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-3-(1)q",
+          "input_type": "text",
+          "config": {
+            "label": "q"
+          },
+          "answer": [
+            "出庫"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-3-(1)r",
+          "input_type": "text",
+          "config": {
+            "label": "r"
+          },
+          "answer": [
+            "出庫倉庫コード"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-3-(1)s",
+          "input_type": "text",
+          "config": {
+            "label": "s"
+          },
+          "answer": [
+            "部品番号"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-3-(1)t",
+          "input_type": "text",
+          "config": {
+            "label": "t"
+          },
+          "answer": [
+            "更新"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-3-(1)u",
+          "input_type": "text",
+          "config": {
+            "label": "u"
+          },
+          "answer": [
+            "ロックの解放待ち"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-3-(1)v",
+          "input_type": "text",
+          "config": {
+            "label": "v"
+          },
+          "answer": [
+            "処理状況"
+          ]
+        },
+        {
+          "id": "R07-PM1-Q3-3-(2)",
+          "input_type": "text",
+          "config": {
+            "max_length": 30
+          },
+          "answer": [
+            "出庫の処理が進むたびに索引キーの値が変わるから"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "出典：令和7年度 秋期 データベーススペシャリスト試験 午後Ⅱ 問1（IPA）",
+      "exam": {
+        "year": "R07",
+        "term": "秋期",
+        "category": "DB",
+        "section": "PM2",
+        "number": 1
+      },
+      "question_pdf": "2025r07a_db_pm2_qs.pdf",
+      "pages": {
+        "notation_rules": [
+          3,
+          4,
+          5
+        ],
+        "question": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      "questions": [
+        {
+          "id": "R07-PM2-Q1-1-(1)a",
+          "input_type": "text",
+          "config": {
+            "label": "a"
+          },
+          "answer": [
+            "SUM(獲得ポイント数)"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-1-(1)b",
+          "input_type": "text",
+          "config": {
+            "label": "b"
+          },
+          "answer": [
+            "残高反映F IS FALSE"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-1-(1)c",
+          "input_type": "text",
+          "config": {
+            "label": "c"
+          },
+          "answer": [
+            "残数 = A.残数 + B.加算ポイント数"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-1-(1)d",
+          "input_type": "text",
+          "config": {
+            "label": "d"
+          },
+          "answer": [
+            "B.ポイント会員#, B.有効期限年月, B.加算ポイント数"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-1-(2)(a)",
+          "input_type": "text",
+          "config": {
+            "max_length": 30
+          },
+          "answer": [
+            "参照する行の専有ロックを事前に取得するから",
+            "同じ行の複数回の読み込みがないから"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-1-(2)(b)",
+          "input_type": "text",
+          "config": {
+            "max_length": 30
+          },
+          "answer": [
+            "P2の追加行の有無がP3のステップによって異なるから",
+            "P2の追加行のファントムリードが発生するから"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-2-(1)(a)",
+          "input_type": "select",
+          "config": {
+            "choices": [
+              "③",
+              "④",
+              "⑤",
+              "⑥",
+              "⑦",
+              "⑧",
+              "⑨",
+              "⑩",
+              "⑪",
+              "⑫",
+              "⑬"
+            ]
+          },
+          "answer": [
+            "⑨"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-2-(1)(b)",
+          "input_type": "text",
+          "config": {},
+          "answer": [
+            "ロールバック実行指示"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-2-(1)(c)",
+          "input_type": "text",
+          "config": {
+            "max_length": 45
+          },
+          "answer": [
+            "時点Aはコミット，ロールバックが不定の状態，時点Bはコミットが確定した状態",
+            "時点AはIn doubtの状態，時点BはIn commitの状態"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-2-(2)(a)e",
+          "input_type": "select",
+          "config": {
+            "label": "e",
+            "choices": [
+              "コミット準備指示",
+              "コミット実行指示",
+              "ロールバック実行指示",
+              "トランザクションを終了"
+            ]
+          },
+          "answer": [
+            "コミット実行指示"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-2-(2)(a)f",
+          "input_type": "select",
+          "config": {
+            "label": "f",
+            "choices": [
+              "コミット準備指示",
+              "コミット実行指示",
+              "ロールバック実行指示",
+              "トランザクションを終了"
+            ]
+          },
+          "answer": [
+            "ロールバック実行指示"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-2-(2)(a)g",
+          "input_type": "select",
+          "config": {
+            "label": "g",
+            "choices": [
+              "コミット準備指示",
+              "コミット実行指示",
+              "ロールバック実行指示",
+              "トランザクションを終了"
+            ]
+          },
+          "answer": [
+            "トランザクションを終了"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-2-(2)(b)",
+          "input_type": "text",
+          "config": {
+            "max_length": 30
+          },
+          "answer": [
+            "ポイント会員が決済の完了を長時間待たされる。",
+            "同じポイント会員が決済サービスを利用できなくなる。"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-2-(2)(c)",
+          "input_type": "text",
+          "config": {
+            "max_length": 40
+          },
+          "answer": [
+            "決済残高だけを消費し，ポイント残高を消費していない不正な状態"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-3-(1)(a)テーブル名",
+          "input_type": "text",
+          "config": {},
+          "answer": [
+            "決済履歴"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-3-(1)(a)列名",
+          "input_type": "text",
+          "config": {},
+          "answer": [
+            "決済指示#"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-3-(1)(a)処理概要",
+          "input_type": "text",
+          "config": {
+            "max_length": 40
+          },
+          "answer": [
+            "“決済履歴”テーブルに決済指示#が一致する行があれば処理を終了する。"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-3-(1)(b)先頭",
+          "input_type": "text",
+          "config": {
+            "max_length": 60
+          },
+          "answer": [
+            "更新中FがTRUEのときは更新中エラーを設定して処理を終了し，FALSEのときはTRUEに更新する。"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-3-(1)(b)末尾",
+          "input_type": "text",
+          "config": {
+            "max_length": 20
+          },
+          "answer": [
+            "更新中FをFALSEに更新する。"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-3-(2)(a)h",
+          "input_type": "text",
+          "config": {
+            "label": "h",
+            "max_length": 40
+          },
+          "answer": [
+            "決済会員の“決済残高”テーブルの残高に決済金額を加算して更新する。"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-3-(2)(a)i",
+          "input_type": "text",
+          "config": {
+            "label": "i",
+            "max_length": 40
+          },
+          "answer": [
+            "“決済履歴”テーブルから決済指示#が一致する行を削除する。"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-3-(2)(b)",
+          "input_type": "schema",
+          "config": {
+            "key_types": [
+              "NONE",
+              "PK",
+              "FK"
+            ],
+            "blanks": [
+              "j"
+            ]
+          },
+          "answer": [
+            {
+              "label": "j",
+              "answer": [
+                {
+                  "name": "決済指示#",
+                  "key": "PK"
+                },
+                {
+                  "name": "有効期限年月",
+                  "key": "PK"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-3-(3)事例",
+          "input_type": "select",
+          "config": {
+            "choices": [
+              "事例5",
+              "事例6",
+              "事例7"
+            ]
+          },
+          "answer": [
+            "事例7"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q1-3-(3)内容",
+          "input_type": "text",
+          "config": {
+            "max_length": 50
+          },
+          "answer": [
+            "取消処理が完了するまで，“ポイント残高”テーブルの残数が消費された状態になる。"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "出典：令和7年度 秋期 データベーススペシャリスト試験 午後Ⅱ 問2（IPA）",
+      "exam": {
+        "year": "R07",
+        "term": "秋期",
+        "category": "DB",
+        "section": "PM2",
+        "number": 2
+      },
+      "question_pdf": "2025r07a_db_pm2_qs.pdf",
+      "pages": {
+        "notation_rules": [
+          3,
+          4,
+          5
+        ],
+        "question": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ]
+      },
+      "questions": [
+        {
+          "id": "R07-PM2-Q2-1-(1)",
+          "input_type": "relationship",
+          "config": {
+            "entity_choices": [
+              "DC",
+              "ベンダー",
+              "地区",
+              "ルート",
+              "区画",
+              "資材",
+              "商品",
+              "郵便番号",
+              "店舗",
+              "共通資材",
+              "企画資材",
+              "定番商品",
+              "期間限定商品",
+              "新商品",
+              "棚",
+              "DC資材在庫",
+              "共通資材調達条件",
+              "レシピ"
+            ],
+            "line_types": [
+              "ONE_TO_ONE",
+              "ONE_TO_MANY",
+              "SUPER_SUB"
+            ]
+          },
+          "answer": [
+            {
+              "from": "DC",
+              "line_type": "ONE_TO_MANY",
+              "to": "地区"
+            },
+            {
+              "from": "DC",
+              "line_type": "ONE_TO_MANY",
+              "to": "ルート"
+            },
+            {
+              "from": "DC",
+              "line_type": "ONE_TO_MANY",
+              "to": "区画"
+            },
+            {
+              "from": "DC",
+              "line_type": "ONE_TO_MANY",
+              "to": "共通資材調達条件"
+            },
+            {
+              "from": "地区",
+              "line_type": "ONE_TO_MANY",
+              "to": "郵便番号"
+            },
+            {
+              "from": "ルート",
+              "line_type": "ONE_TO_MANY",
+              "to": "店舗"
+            },
+            {
+              "from": "区画",
+              "line_type": "ONE_TO_MANY",
+              "to": "DC資材在庫"
+            },
+            {
+              "from": "資材",
+              "line_type": "ONE_TO_MANY",
+              "to": "棚"
+            },
+            {
+              "from": "商品",
+              "line_type": "ONE_TO_MANY",
+              "to": "レシピ"
+            },
+            {
+              "from": "棚",
+              "line_type": "ONE_TO_ONE",
+              "to": "棚"
+            },
+            {
+              "from": "棚",
+              "line_type": "ONE_TO_ONE",
+              "to": "DC資材在庫"
+            },
+            {
+              "from": "棚",
+              "line_type": "ONE_TO_ONE",
+              "to": "DC資材在庫"
+            }
+          ]
+        },
+        {
+          "id": "R07-PM2-Q2-1-(2)",
+          "input_type": "relationship",
+          "config": {
+            "entity_choices": [
+              "出荷",
+              "出庫",
+              "出荷店舗明細",
+              "納入",
+              "資材要求",
+              "出庫要求",
+              "出庫明細",
+              "出荷店舗資材明細",
+              "販売実績",
+              "共通資材補充要求",
+              "企画資材計画要求",
+              "店舗追加要求",
+              "発注",
+              "入荷",
+              "入庫",
+              "商品資材使用量",
+              "定量発注",
+              "定量発注入荷",
+              "計画発注",
+              "計画発注入荷"
+            ],
+            "line_types": [
+              "ONE_TO_ONE",
+              "ONE_TO_MANY",
+              "SUPER_SUB"
+            ]
+          },
+          "answer": [
+            {
+              "from": "出庫要求",
+              "line_type": "ONE_TO_MANY",
+              "to": "資材要求"
+            },
+            {
+              "from": "計画発注",
+              "line_type": "ONE_TO_MANY",
+              "to": "計画発注入荷"
+            },
+            {
+              "from": "出荷店舗明細",
+              "line_type": "ONE_TO_ONE",
+              "to": "納入"
+            },
+            {
+              "from": "出庫明細",
+              "line_type": "ONE_TO_ONE",
+              "to": "出荷店舗資材明細"
+            },
+            {
+              "from": "出庫要求",
+              "line_type": "ONE_TO_ONE",
+              "to": "出庫明細"
+            },
+            {
+              "from": "入荷",
+              "line_type": "ONE_TO_ONE",
+              "to": "入庫"
+            },
+            {
+              "from": "定量発注",
+              "line_type": "ONE_TO_ONE",
+              "to": "定量発注入荷"
+            }
+          ]
+        },
+        {
+          "id": "R07-PM2-Q2-1-(3)",
+          "input_type": "schema",
+          "config": {
+            "key_types": [
+              "NONE",
+              "PK",
+              "FK"
+            ],
+            "blanks": [
+              "ア",
+              "イ",
+              "ウ",
+              "エ",
+              "オ",
+              "カ",
+              "キ",
+              "ク",
+              "ケ"
+            ]
+          },
+          "answer": [
+            {
+              "label": "ア",
+              "answer": [
+                {
+                  "name": "DCコード",
+                  "key": "FK"
+                }
+              ]
+            },
+            {
+              "label": "イ",
+              "answer": [
+                {
+                  "name": "地区コード",
+                  "key": "FK"
+                }
+              ]
+            },
+            {
+              "label": "ウ",
+              "answer": [
+                {
+                  "name": "DCコード",
+                  "key": "PK"
+                },
+                {
+                  "name": "ルート番号",
+                  "key": "PK"
+                },
+                {
+                  "name": "車両番号",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "エ",
+              "answer": [
+                {
+                  "name": "地区コード",
+                  "key": "FK"
+                },
+                {
+                  "name": "ルート番号",
+                  "key": "FK"
+                },
+                {
+                  "name": "納入順",
+                  "key": "NONE"
+                },
+                {
+                  "name": "［DCコード］",
+                  "key": "FK"
+                }
+              ]
+            },
+            {
+              "label": "オ",
+              "answer": [
+                {
+                  "name": "DCコード",
+                  "key": "PK"
+                },
+                {
+                  "name": "区画番号",
+                  "key": "PK"
+                },
+                {
+                  "name": "機能区分",
+                  "key": "NONE"
+                },
+                {
+                  "name": "棚数",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "カ",
+              "answer": [
+                {
+                  "name": "DCコード",
+                  "key": "PK"
+                },
+                {
+                  "name": "区画番号",
+                  "key": "PK"
+                },
+                {
+                  "name": "棚番号",
+                  "key": "PK"
+                },
+                {
+                  "name": "資材コード",
+                  "key": "FK"
+                },
+                {
+                  "name": "後続棚番号",
+                  "key": "FK"
+                }
+              ]
+            },
+            {
+              "label": "キ",
+              "answer": [
+                {
+                  "name": "DCコード",
+                  "key": "PK"
+                },
+                {
+                  "name": "発注ロットサイズ",
+                  "key": "NONE"
+                },
+                {
+                  "name": "発注リードタイム",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "ク",
+              "answer": [
+                {
+                  "name": "商品コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "サイズ",
+                  "key": "PK"
+                },
+                {
+                  "name": "使用量",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "ケ",
+              "answer": [
+                {
+                  "name": "保管区画番号",
+                  "key": "FK"
+                },
+                {
+                  "name": "基準在庫数",
+                  "key": "NONE"
+                },
+                {
+                  "name": "実在庫数",
+                  "key": "NONE"
+                },
+                {
+                  "name": "最終入庫棚番号",
+                  "key": "FK"
+                },
+                {
+                  "name": "最終出庫棚番号",
+                  "key": "FK"
+                }
+              ]
+            }
+          ],
+          "note": "基準在庫数はキに解答してもよい"
+        },
+        {
+          "id": "R07-PM2-Q2-1-(4)",
+          "input_type": "schema",
+          "config": {
+            "key_types": [
+              "NONE",
+              "PK",
+              "FK"
+            ],
+            "blanks": [
+              "コ",
+              "サ",
+              "シ",
+              "ス",
+              "セ",
+              "ソ",
+              "タ",
+              "チ",
+              "ツ",
+              "テ",
+              "ト",
+              "ナ"
+            ]
+          },
+          "answer": [
+            {
+              "label": "コ",
+              "answer": [
+                {
+                  "name": "店舗コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "配送年月日",
+                  "key": "PK"
+                },
+                {
+                  "name": "資材コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "要求区分",
+                  "key": "PK"
+                }
+              ]
+            },
+            {
+              "label": "サ",
+              "answer": [
+                {
+                  "name": "店舗コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "配送年月日",
+                  "key": "PK"
+                },
+                {
+                  "name": "資材コード",
+                  "key": "PK"
+                }
+              ]
+            },
+            {
+              "label": "シ",
+              "answer": [
+                {
+                  "name": "店舗コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "配送年月日",
+                  "key": "PK"
+                }
+              ]
+            },
+            {
+              "label": "ス",
+              "answer": [
+                {
+                  "name": "店舗コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "配送年月日",
+                  "key": "PK"
+                },
+                {
+                  "name": "資材コード",
+                  "key": "PK"
+                }
+              ]
+            },
+            {
+              "label": "セ",
+              "answer": [
+                {
+                  "name": "DCコード",
+                  "key": "PK"
+                },
+                {
+                  "name": "ルート番号",
+                  "key": "PK"
+                },
+                {
+                  "name": "配送年月日",
+                  "key": "PK"
+                }
+              ]
+            },
+            {
+              "label": "ソ",
+              "answer": [
+                {
+                  "name": "店舗コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "配送年月日",
+                  "key": "PK"
+                },
+                {
+                  "name": "［DCコード］",
+                  "key": "FK"
+                },
+                {
+                  "name": "［ルート番号］",
+                  "key": "FK"
+                }
+              ]
+            },
+            {
+              "label": "タ",
+              "answer": [
+                {
+                  "name": "店舗コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "配送年月日",
+                  "key": "PK"
+                },
+                {
+                  "name": "資材コード",
+                  "key": "PK"
+                }
+              ]
+            },
+            {
+              "label": "チ",
+              "answer": [
+                {
+                  "name": "店舗コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "配送年月日",
+                  "key": "PK"
+                }
+              ]
+            },
+            {
+              "label": "ツ",
+              "answer": [
+                {
+                  "name": "DCコード",
+                  "key": "PK"
+                },
+                {
+                  "name": "発注年月日",
+                  "key": "PK"
+                },
+                {
+                  "name": "資材コード",
+                  "key": "PK"
+                }
+              ]
+            },
+            {
+              "label": "テ",
+              "answer": [
+                {
+                  "name": "発注年月日",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "label": "ト",
+              "answer": [
+                {
+                  "name": "［発注年月日］",
+                  "key": "FK"
+                }
+              ]
+            },
+            {
+              "label": "ナ",
+              "answer": [
+                {
+                  "name": "DCコード",
+                  "key": "PK"
+                },
+                {
+                  "name": "入荷年月日",
+                  "key": "PK"
+                },
+                {
+                  "name": "資材コード",
+                  "key": "PK"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R07-PM2-Q2-2-(1)",
+          "input_type": "relationship",
+          "config": {
+            "entity_choices": [
+              "出荷",
+              "出荷店舗明細",
+              "資材要求",
+              "出荷店舗資材明細"
+            ],
+            "line_types": [
+              "ONE_TO_ONE",
+              "ONE_TO_MANY",
+              "SUPER_SUB"
+            ],
+            "new_entity_count": 4
+          },
+          "answer": [
+            {
+              "from": "出庫",
+              "line_type": "ONE_TO_MANY",
+              "to": "出庫明細"
+            },
+            {
+              "from": "出庫要求",
+              "line_type": "ONE_TO_MANY",
+              "to": "資材要求"
+            },
+            {
+              "from": "出庫明細",
+              "line_type": "ONE_TO_MANY",
+              "to": "出荷店舗資材明細"
+            },
+            {
+              "from": "出荷予定明細",
+              "line_type": "ONE_TO_MANY",
+              "to": "資材要求"
+            },
+            {
+              "from": "出庫要求",
+              "line_type": "ONE_TO_ONE",
+              "to": "出庫明細"
+            },
+            {
+              "from": "出荷予定明細",
+              "line_type": "ONE_TO_ONE",
+              "to": "出荷店舗資材明細"
+            }
+          ],
+          "answer_entities": [
+            "出庫",
+            "出庫要求",
+            "出庫明細",
+            "出荷予定明細"
+          ]
+        },
+        {
+          "id": "R07-PM2-Q2-2-(2)",
+          "input_type": "relation_define",
+          "config": {
+            "key_types": [
+              "NONE",
+              "PK",
+              "FK"
+            ],
+            "name_source": "question",
+            "name_question_id": "R07-PM2-Q2-2-(1)",
+            "relation_count": 4
+          },
+          "answer": [
+            {
+              "relation": "出庫要求",
+              "attributes": [
+                {
+                  "name": "DCコード",
+                  "key": "PK"
+                },
+                {
+                  "name": "配送年月日",
+                  "key": "PK"
+                },
+                {
+                  "name": "資材コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "出庫要求数",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "relation": "出荷予定明細",
+              "attributes": [
+                {
+                  "name": "店舗コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "配送年月日",
+                  "key": "PK"
+                },
+                {
+                  "name": "資材コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "出荷予定数",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "relation": "出庫",
+              "attributes": [
+                {
+                  "name": "DCコード",
+                  "key": "PK"
+                },
+                {
+                  "name": "区画番号",
+                  "key": "PK"
+                },
+                {
+                  "name": "配送年月日",
+                  "key": "PK"
+                },
+                {
+                  "name": "出庫完了時分",
+                  "key": "NONE"
+                }
+              ]
+            },
+            {
+              "relation": "出庫明細",
+              "attributes": [
+                {
+                  "name": "DCコード",
+                  "key": "PK"
+                },
+                {
+                  "name": "配送年月日",
+                  "key": "PK"
+                },
+                {
+                  "name": "資材コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "［区画番号］",
+                  "key": "FK"
+                },
+                {
+                  "name": "出庫実績数",
+                  "key": "NONE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R07-PM2-Q2-2-(3)",
+          "input_type": "schema",
+          "config": {
+            "key_types": [
+              "NONE",
+              "PK",
+              "FK"
+            ],
+            "blanks": [
+              "ニ",
+              "ヌ"
+            ]
+          },
+          "answer": [
+            {
+              "label": "ニ",
+              "answer": [
+                {
+                  "name": "店舗コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "配送年月日",
+                  "key": "PK"
+                },
+                {
+                  "name": "資材コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "要求区分",
+                  "key": "PK"
+                },
+                {
+                  "name": "［DCコード］",
+                  "key": "FK"
+                }
+              ]
+            },
+            {
+              "label": "ヌ",
+              "answer": [
+                {
+                  "name": "店舗コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "配送年月日",
+                  "key": "PK"
+                },
+                {
+                  "name": "資材コード",
+                  "key": "PK"
+                },
+                {
+                  "name": "［DCコード］",
+                  "key": "FK"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
